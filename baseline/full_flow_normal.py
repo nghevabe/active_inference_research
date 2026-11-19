@@ -1,4 +1,4 @@
-from env.agent import run_agent, extend_action_space
+from temperatue_poc.env.agent import run_agent, extend_action_space
 import jax
 import time
 

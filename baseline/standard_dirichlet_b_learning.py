@@ -5,8 +5,8 @@ import jax.tree_util as jtu
 from jax import numpy as jnp
 from pymdp.agent import Agent
 
-from env.agent import extend_action_space
-from env.elements import comforts, agent_actions
+from temperatue_poc.env.agent import extend_action_space
+from temperatue_poc.env.elements import comforts, agent_actions
 from env.environtment import (
     temperatures,
     environment_step,
@@ -14,7 +14,6 @@ from env.environtment import (
 )
 from utils.load_dirichlet import load_b_matrix_dirichlet
 from utils.save_dirichlet import save_b_matrix_dirichlet
-from utils.save_matrix_b import save_b_matrix_readable
 from utils.util import extract_distribution_array_and_attr
 
 

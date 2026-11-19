@@ -1,16 +1,13 @@
 from pymdp.distribution import compile_model
-from env.elements import update_model_description, lst_action_extended, lst_slice_b, \
-    lst_pairing_state, append_action, base_actions, base_actions_test
+from temperatue_poc.env.elements import update_model_description, lst_action_extended, lst_slice_b, \
+    lst_pairing_state, append_action, base_actions, base_actions_test, temperatures
 
 import jax
 from pymdp.agent import Agent
 from jax import numpy as jnp
 import jax.tree_util as jtu
-from env.elements import comforts, agent_actions
-from env.environtment import \
-    temperatures, environment_step, \
-    predict_next_state_belief
-from utils.util import sample_top_k_with_temperature
+from temperatue_poc.env.elements import comforts, agent_actions
+from temperatue_poc.env.environtment import environment_step, predict_next_state_belief
 
 
 def update_matrix_agent():

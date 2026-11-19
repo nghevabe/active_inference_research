@@ -1,6 +1,5 @@
-import jax
 from jax import numpy as jnp
-from env.elements import temperatures, agent_actions
+from temperatue_poc.env.elements import temperatures, agent_actions
 
 
 def build_matrix_a(current_model):

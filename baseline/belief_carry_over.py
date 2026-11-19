@@ -1,5 +1,5 @@
-from env.agent import infer_belief_once, extend_action_space
-from env.elements import comforts
+from temperatue_poc.env.agent import infer_belief_once, extend_action_space
+from temperatue_poc.env.elements import comforts
 
 agent_model = extend_action_space("ACN1")
 agent_model = extend_action_space("ACN2")

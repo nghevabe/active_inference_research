@@ -1,17 +1,8 @@
 import numpy as np
-from pymdp.distribution import compile_model
-from env.elements import update_model_description, lst_action_extended, lst_slice_b, \
-    lst_pairing_state, append_action
 
 import copy
 import jax
-from pymdp.agent import Agent
 from jax import numpy as jnp
-import jax.tree_util as jtu
-from env.elements import comforts, agent_actions
-from env.environtment import \
-    temperatures, environment_step, \
-    predict_next_state_belief
 
 
 def extract_distribution_array_and_attr(dist):

@@ -1,8 +1,6 @@
-from env.agent import run_agent, extend_action_space
+from temperatue_poc.env.agent import run_agent, extend_action_space
 import jax
-import time
-from env.elements import base_actions, agent_actions, comforts
-from utils.util import build_noisy_agent_b_from_env
+from temperatue_poc.env.elements import base_actions
 
 # =========================================================
 # Initialize agent model

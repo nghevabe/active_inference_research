@@ -1,12 +1,10 @@
-from env.agent import run_agent, extend_action_space, \
+from temperatue_poc.env.agent import run_agent, extend_action_space, \
     ates_update_matrix_positive, get_list_positive_and_negative, \
-    get_ates_point, ates_update_matrix_negative, get_ates_point_negative
+    get_ates_point
 import jax
-import time
-from decimal import Decimal
 from utils.load_matrix_b import load_b_matrix_from_txt
 
-from env.elements import base_actions, agent_actions, comforts, base_actions_test
+from temperatue_poc.env.elements import base_actions, comforts, base_actions_test
 from utils.save_matrix_b import save_b_matrix_readable
 from utils.util import get_max_index
 

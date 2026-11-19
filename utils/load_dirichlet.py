@@ -4,7 +4,7 @@ from pathlib import Path
 
 import jax.numpy as jnp
 
-from env.elements import comforts, agent_actions
+from temperatue_poc.env.elements import comforts, agent_actions
 from utils.util import extract_distribution_array_and_attr
 
 

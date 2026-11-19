@@ -1,6 +1,3 @@
-from env.agent import extend_action_space, run_agent
-
-
 # agent_model = extend_action_space("ACN1")
 # agent_model = extend_action_space("ACN2")
 #
