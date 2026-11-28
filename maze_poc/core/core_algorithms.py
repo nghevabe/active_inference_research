@@ -37,7 +37,7 @@ def extend_action_space(action_id):
 def get_ates_point(ates_action_id, current_state, expect_state, current_model, belief_prob, upd_point_ratio):
     current_transition_prob = current_model.B["position_state"][expect_state, current_state, ates_action_id]
     point = (1 - current_transition_prob) * (upd_point_ratio / 100) * belief_prob
-    print("XXX_my_point: " + str(point))
+    # print("XXX_my_point: " + str(point)) hide
     return point
 
 
@@ -70,7 +70,7 @@ def normalization_matrix_positive(ates_action_id, current_state, expect_state, c
         point_item = current_model.B["position_state"][item, current_state, ates_action_id]
 
         if item != expect_state:
-            print(f"XXX_current_state {current_state}, expect_state {item}, action {ates_action_id} : {point_item}")
+            # print(f"XXX_current_state {current_state}, expect_state {item}, action {ates_action_id} : {point_item}") hide
             remain_sum_point = remain_sum_point + point_item
 
     for item in position_states:
@@ -85,9 +85,9 @@ def normalization_matrix_positive(ates_action_id, current_state, expect_state, c
 
     for item in position_states:
         point_item = current_model.B["position_state"][item, current_state, ates_action_id]
-        print(f"XXX_current_state {current_state}, expect_state {item}, action {ates_action_id} : {point_item}")
+        # print(f"XXX_current_state {current_state}, expect_state {item}, action {ates_action_id} : {point_item}") hide
 
-    print(f"XXX_previous sum = {remain_sum_point} - after sum = {remain_sum_point - ates_point}")
+    # print(f"XXX_previous sum = {remain_sum_point} - after sum = {remain_sum_point - ates_point}") hide
 
     print("-----------")
     return current_model
@@ -100,7 +100,7 @@ def normalization_matrix_negative(ates_action_id, current_state, expect_state, c
         point_item = current_model.B["position_state"][item, current_state, ates_action_id]
 
         if item != expect_state:
-            print(f"XXX_current_state {current_state}, expect_state {item}, action {ates_action_id} : {point_item}")
+            # print(f"XXX_current_state {current_state}, expect_state {item}, action {ates_action_id} : {point_item}") hide
             remain_sum_point = remain_sum_point + point_item
 
     for item in position_states:
@@ -115,7 +115,7 @@ def normalization_matrix_negative(ates_action_id, current_state, expect_state, c
 
     for item in position_states:
         point_item = current_model.B["position_state"][item, current_state, ates_action_id]
-        print(f"XXX_current_state {current_state}, expect_state {item}, action {ates_action_id} : {point_item}")
+        # print(f"XXX_current_state {current_state}, expect_state {item}, action {ates_action_id} : {point_item}") hide
 
     print(f"XXX_previous sum = {remain_sum_point} - after sum = {remain_sum_point + ates_point}")
 
@@ -212,22 +212,22 @@ def get_list_positive_and_negative(
             lst_negative_step.append(item)
         else:
             lst_target_step.append(item)
-            print("XXX_evident: " + str(item))
+            # print("XXX_evident: " + str(item)) hide
             current_observed = item["to_observation"]
             lst_target_step = get_list_target_step(step_log, item["step_index"], current_observed)
             most_target_step_belief = lst_target_step[len(lst_target_step) - 1]
             current_belief_lst = most_target_step_belief["current_belief_lst"]
-            print("current_belief_lst_ZZZ: " + str(current_belief_lst))
+            # print("current_belief_lst_ZZZ: " + str(current_belief_lst)) hide
             list_state_target = get_list_state_target(lst_target_step, current_observed)
-            print("lst_target_step_XXX: " + str(lst_target_step))
-            print("lst_state_target_XXX: " + str(list_state_target))
+            # print("lst_target_step_XXX: " + str(lst_target_step)) hide
+            # print("lst_state_target_XXX: " + str(list_state_target)) hide
             target_state, target_state_distribute = get_state_belief_most(list_state_target)
             if len(lst_negative_step) > 0:
-                print("Negative Update: " + str(lst_negative_step))
-                print("With: " + str(target_state) + " by " + str(target_state_distribute))
+                # print("Negative Update: " + str(lst_negative_step)) hide
+                # print("With: " + str(target_state) + " by " + str(target_state_distribute)) hide
                 final_model = negative_update_steps(lst_negative_step, agent_model, current_belief_lst)
                 lst_negative_step.clear()
                 lst_target_step.clear()
-                print("=========")
+                # print("=========") hide
 
     return final_model

@@ -5,7 +5,8 @@ import jax.tree_util as jtu
 import jax
 
 from maze_poc.env.element_maze import agent_actions, position_observes, base_actions, update_model_description, position_states
-from maze_poc.env.environtment_maze import build_matrix_a, build_matrix_b, build_matrix_c, environment_maze_step
+from maze_poc.env.environtment_maze import build_matrix_a, build_matrix_b, build_matrix_c, environment_maze_step, \
+    environment_maze_step_obstacle
 
 
 def extract_distribution_array(dist):
@@ -124,13 +125,14 @@ def update_matrix_agent():
     model = compile_model(update_model_description())
     build_matrix_a(model, position_observes, position_states)
     build_matrix_b(model, position_states, base_actions)
-    build_matrix_c(model, position_observes, "P10")
+    build_matrix_c(model, position_observes, "P00")
     return model
 
 
 def run_agent(
         model_agent,
         position_observed,
+        lst_obstacle,
         qs_prior_input=None,
         rng_key=None,
 ):
@@ -449,9 +451,10 @@ def run_agent(
     (
         label_next_position,
         next_position_index,
-    ) = environment_maze_step(
+    ) = environment_maze_step_obstacle(
         action_input=chosen_action,
         current_position=position_observed,
+        lst_obstacle=lst_obstacle
     )
 
     print("\n===== ENVIRONMENT RESULT =====")

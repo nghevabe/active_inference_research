@@ -5,7 +5,7 @@ agent_actions = base_actions + []  # Agent action
 
 position_observes = []
 
-maze_size = 4
+maze_size = 6
 
 lst_slice_b = []
 lst_action_extended = []
@@ -67,22 +67,8 @@ def update_model_description():
     }
 
 
-
 def append_action(action_id):
     agent_actions.append(action_id)
     print("agent_actions: " + str(agent_actions))
-
-
-
-
-# init_element(maze_size)
-# print("position_observes: ")
-# print(position_observes)
-# print("position_states: ")
-# print(position_states)
-#
-# test_model = extend_action_space("SWIM_UP")
-#
-# print("XXX_current_model: " + str(test_model.B))
 
 
