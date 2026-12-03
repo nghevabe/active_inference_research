@@ -54,14 +54,42 @@ def environment_maze_step_obstacle(action_input, current_position, lst_obstacle)
             next_pos_x = str(pos_value)
             next_pos_y = current_pos_y
 
+        # Extended Action (JUMP_LEFT)
+        if action_input == "JUMP_LEFT":
+            pos_value = int(current_pos_y) - 2
+            if pos_value <= 0:
+                pos_value = 0
+
+            next_pos_x = current_pos_x
+            next_pos_y = str(pos_value)
+
         # Extended Action (JUMP_UP)
         if action_input == "JUMP_UP":
-            pos_value = int(current_pos_x) - 1
+            pos_value = int(current_pos_x) - 2
             if pos_value <= 0:
                 pos_value = 0
 
             next_pos_x = str(pos_value)
             next_pos_y = current_pos_y
+
+        # action JUMP_RIGHT
+        if action_input == "JUMP_RIGHT":
+            pos_value = int(current_pos_y) + 2
+            if pos_value >= (maze_size - 1):
+                pos_value = maze_size - 1
+
+            next_pos_x = current_pos_x
+            next_pos_y = str(pos_value)
+
+        # action JUMP_DOWN
+        if action_input == "JUMP_DOWN":
+            pos_value = int(current_pos_x) + 2
+            if pos_value >= (maze_size - 1):
+                pos_value = maze_size - 1
+
+            next_pos_x = str(pos_value)
+            next_pos_y = current_pos_y
+
 
     print("next_pos_x: " + str(next_pos_x))
     print("next_pos_y: " + str(next_pos_y))

@@ -34,6 +34,12 @@ def extend_action_space(action_id):
     return model
 
 
+def copy_matrix_b(current_agent, extended_agent):
+    for action in base_actions:
+        extended_agent.B["position_state"][:, :, action] = current_agent.B["position_state"][:, :, action]
+    return extended_agent
+
+
 def get_ates_point(ates_action_id, current_state, expect_state, current_model, belief_prob, upd_point_ratio):
     current_transition_prob = current_model.B["position_state"][expect_state, current_state, ates_action_id]
     point = (1 - current_transition_prob) * (upd_point_ratio / 100) * belief_prob
@@ -152,9 +158,21 @@ def get_list_target_step(step_log, step_index, current_observed):
 
 def negative_update_steps(lst_negative_step, agent_model, current_belief_lst):
     for step in lst_negative_step:
+        print("XXX_Negative_Item")
+        print(step)
+        print("XXX_current_belief_lst")
+        print(current_belief_lst)
         for item in current_belief_lst:
+            print("ZZZ_current_belief_item_ZZZ")
+            print(item)
             target_state_name = item.split(": ")[0]
             target_state_distribute = float(item.split(": ")[1])
+            print("ZZZ_str(step[from_state_belief)")
+            print(str(step["from_state_belief"]))
+            print("ZZZ_target_state_name_ZZZ")
+            print(target_state_name)
+            print("ZZZ_target_state_distribute_ZZZ")
+            print(target_state_distribute)
             if step["chosen_action"] and str(step["from_state_belief"]) != str(
                     target_state_name) and target_state_distribute > 0:
                 print("Update Negative_XXX:")
@@ -215,6 +233,8 @@ def get_list_positive_and_negative(
             # print("XXX_evident: " + str(item)) hide
             current_observed = item["to_observation"]
             lst_target_step = get_list_target_step(step_log, item["step_index"], current_observed)
+            print("ZZZ_test_lst_target_step")
+            print(lst_target_step)
             most_target_step_belief = lst_target_step[len(lst_target_step) - 1]
             current_belief_lst = most_target_step_belief["current_belief_lst"]
             # print("current_belief_lst_ZZZ: " + str(current_belief_lst)) hide
@@ -223,6 +243,7 @@ def get_list_positive_and_negative(
             # print("lst_state_target_XXX: " + str(list_state_target)) hide
             target_state, target_state_distribute = get_state_belief_most(list_state_target)
             if len(lst_negative_step) > 0:
+                print("ZZZ_Negative_new")
                 # print("Negative Update: " + str(lst_negative_step)) hide
                 # print("With: " + str(target_state) + " by " + str(target_state_distribute)) hide
                 final_model = negative_update_steps(lst_negative_step, agent_model, current_belief_lst)
